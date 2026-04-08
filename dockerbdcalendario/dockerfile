@@ -1,0 +1,8 @@
+FROM postgres:latest
+
+ENV POSTGRES_DB=CalendarioLaboral
+ENV POSTGRES_PASSWORD=sa
+
+# Copia los archivos usando sus nombres reales
+COPY DDL_CalendarioLaboral.sql /docker-entrypoint-initdb.d/01_creacion.sql
+COPY DML_CalendarioLaboral.sql /docker-entrypoint-initdb.d/02_datos.sql

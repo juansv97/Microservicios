@@ -1,0 +1,16 @@
+#descargar ultima imagen de NodeJS
+FROM node:latest
+
+#Crear carpeta para la aplicacion
+WORKDIR /usr/src/app
+
+#Instalar las dependencias
+COPY package*.json ./
+RUN npm install
+
+#Copiar el codigo fuente de la aplicacion
+COPY . .
+
+#Ejecutar aplicacion express JS
+EXPOSE 3030
+CMD ["node", "server.js"]
